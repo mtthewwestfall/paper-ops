@@ -85,7 +85,7 @@ function drawRing(pnl,wr){const c=$('ring'),x=c.getContext('2d');x.clearRect(0,0
  const rings=[[112,72,.5,4],[100,44,-.8,3],[88,108,.35,2],[76,30,-1.2,3.5],[64,60,.7,2]];
  rings.forEach(([r,ticks,sp,w],ri)=>{for(let i=0;i<ticks;i++){if(i%7===3)continue;
   const a=t*sp+i/ticks*Math.PI*2;x.beginPath();
-  x.strokeStyle='rgba(34,211,238,'+(.9-ri*.13)+')';x.lineWidth=w;
+  x.strokeStyle='rgba(103,232,249,'+(1-ri*.12)+')';x.lineWidth=w+1.5;x.shadowColor='#22d3ee';x.shadowBlur=8;
   x.arc(120,120,r,a,a+(Math.PI*2/ticks)*.62);x.stroke();}});
  const g=x.createRadialGradient(120,120,2,120,120,52);
  g.addColorStop(0,'rgba(4,30,48,.92)');g.addColorStop(.75,'rgba(4,30,48,.75)');g.addColorStop(1,'rgba(34,211,238,0)');
