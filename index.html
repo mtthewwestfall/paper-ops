@@ -32,7 +32,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;background:rep
 <div id="boot"><div class="bt">INITIATING SYSTEM</div><div class="seg" id="seg"></div><div id="bootlog"></div></div>
 <h1>PAPER OPS</h1><div class="sub">KALSHI + POLYMARKET · PAPER ONLY · NO REAL MONEY</div>
 <div id="clock">—</div>
-<div class="ringwrap"><canvas id="ring" width="190" height="190"></canvas></div>
+<div class="ringwrap"><canvas id="ring" width="240" height="240" style="width:240px;height:240px"></canvas></div>
 <div id="app"><div class="note">ESTABLISHING UPLINK…</div></div>
 <div class="note" id="foot"></div>
 <script>
@@ -73,20 +73,20 @@ function setRows(list){if(!list.length)return '<div class="note">none settled ye
  return list.slice().sort((a,b)=>Date.parse(b.settled_at||b.close_time)-Date.parse(a.settled_at||a.close_time)).slice(0,15).map(p=>
  '<div class="row"><div><div class="t">'+esc(p.title)+'</div><div class="m">'+esc(p.venue||'kalshi')+' · '+esc(p.side)+' @ '+Math.round(p.price*100)+'¢</div></div><span class="'+((p.pnl||0)>=0?'pos':'neg')+'">'+money(p.pnl||0)+'</span></div>').join('');}
 let DATA=null;
-function drawRing(pnl,wr){const c=$('ring'),x=c.getContext('2d');x.clearRect(0,0,190,190);
+function drawRing(pnl,wr){const c=$('ring'),x=c.getContext('2d');x.clearRect(0,0,240,240);
  const t=Date.now()/1400;
  // researched arc-reactor: many concentric segmented rings, counter-rotating, tick marks
- const rings=[[88,60,.5,3],[78,36,-.8,2],[68,90,.35,1.5],[58,24,-1.2,2.5],[47,48,.7,1.5]];
+ const rings=[[112,72,.5,4],[100,44,-.8,3],[88,108,.35,2],[76,30,-1.2,3.5],[64,60,.7,2]];
  rings.forEach(([r,ticks,sp,w],ri)=>{for(let i=0;i<ticks;i++){if(i%7===3)continue;
   const a=t*sp+i/ticks*Math.PI*2;x.beginPath();
   x.strokeStyle='rgba(34,211,238,'+(.9-ri*.13)+')';x.lineWidth=w;
-  x.arc(95,95,r,a,a+(Math.PI*2/ticks)*.62);x.stroke();}});
- const g=x.createRadialGradient(95,95,2,95,95,40);
- g.addColorStop(0,'rgba(220,250,255,.95)');g.addColorStop(.35,'rgba(103,232,249,.55)');g.addColorStop(1,'rgba(34,211,238,0)');
- x.beginPath();x.fillStyle=g;x.arc(95,95,40,0,7);x.fill();
- x.fillStyle='#02121f';x.font='700 21px Orbitron,sans-serif';x.textAlign='center';
- x.fillText(money(pnl),95,92);x.font='9px "Share Tech Mono",monospace';x.fillStyle='#0b3a52';
- x.fillText('TOTAL PAPER P&L',95,107);x.fillText('WIN '+pc(wr),95,120);}
+  x.arc(120,120,r,a,a+(Math.PI*2/ticks)*.62);x.stroke();}});
+ const g=x.createRadialGradient(120,120,2,120,120,52);
+ g.addColorStop(0,'rgba(4,30,48,.92)');g.addColorStop(.75,'rgba(4,30,48,.75)');g.addColorStop(1,'rgba(34,211,238,0)');
+ x.beginPath();x.fillStyle=g;x.arc(120,120,52,0,7);x.fill();
+ x.fillStyle='#eaf7ff';x.shadowColor='#22d3ee';x.shadowBlur=12;x.font='700 24px Orbitron,sans-serif';x.textAlign='center';
+ x.fillText(money(pnl),120,118);x.font='9px "Share Tech Mono",monospace';x.shadowBlur=0;x.fillStyle='#67e8f9';
+ x.fillText('TOTAL PAPER P&L',120,136);x.fillText('WIN '+pc(wr),120,150);}
 function spark(set){const c=$('spark');if(!c)return;const x=c.getContext('2d');
  c.width=c.clientWidth*2;c.height=180;let cum=0;const pts=[0,...set.slice().sort((a,b)=>Date.parse(a.settled_at||a.close_time)-Date.parse(b.settled_at||b.close_time)).map(p=>cum+=(p.pnl||0))];
  const mx=Math.max(...pts,1),mn=Math.min(...pts,0);
